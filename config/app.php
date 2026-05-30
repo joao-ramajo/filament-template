@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Cobrify'),
+    'name' => env('APP_NAME', 'Admin Template'),
 
     /*
     |--------------------------------------------------------------------------

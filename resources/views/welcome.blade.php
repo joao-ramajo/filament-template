@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Cobrify') }}</title>
+        <title>{{ config('app.name', 'Admin Template') }}</title>
 
         @fonts
 
@@ -18,7 +18,7 @@
                 <div class="p-8 md:p-12">
                     <div class="space-y-6">
                         <div class="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-4 py-1 text-sm font-medium text-amber-900">
-                            {{ config('app.name', 'Cobrify') }}
+                            {{ config('app.name', 'Admin Template') }}
                         </div>
 
                         <div class="space-y-3">

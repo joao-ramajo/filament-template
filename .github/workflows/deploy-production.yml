@@ -19,7 +19,7 @@ jobs:
           port: ${{ secrets.VPS_PORT || 22 }}
           script: |
             set -e
-            cd /var/www/cobrify-admin
+            cd /var/www/admin-template
 
             git fetch --tags
             git checkout ${{ github.event.release.tag_name }}

@@ -6,16 +6,16 @@
 Usuario
   -> Nginx da VPS com SSL/Certbot
   -> proxy_pass http://localhost:8081
-  -> container cobrify_nginx
+  -> container template_admin_nginx
   -> fastcgi_pass app:9000
-  -> container cobrify_app
+  -> container template_admin_app
   -> DB_HOST=mysql
-  -> container cobrify_mysql
+  -> container template_admin_mysql
 ```
 
-- `cobrify_app` roda `php-fpm` em PHP 8.5.
-- `cobrify_nginx` serve a pasta `public` do Laravel.
-- `cobrify_mysql` usa `mysql:8.0` e nao publica a porta `3306`.
+- `template_admin_app` roda `php-fpm` em PHP 8.5.
+- `template_admin_nginx` serve a pasta `public` do Laravel.
+- `template_admin_mysql` usa `mysql:8.0` e nao publica a porta `3306`.
 - O SSL termina no Nginx do host, nao no container interno.
 
 ## Arquivos

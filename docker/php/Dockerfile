@@ -64,8 +64,8 @@ RUN cp -a /var/www/public /opt/public-template \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R ug+rwx storage bootstrap/cache
 
-COPY docker/php/start.sh /usr/local/bin/start-cobrify
-RUN chmod +x /usr/local/bin/start-cobrify
+COPY docker/php/start.sh /usr/local/bin/start-template-app
+RUN chmod +x /usr/local/bin/start-template-app
 
 EXPOSE 9000
-ENTRYPOINT ["start-cobrify"]
+ENTRYPOINT ["start-template-app"]

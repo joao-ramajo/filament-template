@@ -1,114 +1,44 @@
-# Cobrify
+# Admin Template
 
-Cobrify é um sistema para gestão de clientes, acordos e metas mensais.
+Template administrativo genérico construído com Laravel e Filament.
 
-A proposta do projeto é ajudar profissionais que lidam com uma carteira de clientes a acompanhar valores negociados, pagamentos recebidos, pendências e o avanço da meta do mês em um único painel.
+Este repositório serve como base para novos painéis internos, backoffices e sistemas administrativos. A ideia é começar com uma estrutura pronta para autenticação, CRUDs, dashboard, assets e deploy com Docker, e depois adaptar os nomes, domínios e regras de negócio para o projeto final.
 
-## Sobre o projeto
+## Objetivo
 
-O Cobrify nasceu para resolver um problema simples: organizar clientes, acordos e metas financeiras sem depender de planilhas soltas ou controles manuais confusos.
+O projeto foi mantido propositalmente genérico para facilitar a reutilização.
 
-Com ele, o usuário consegue cadastrar seus clientes, registrar acordos, acompanhar valores pagos e entender rapidamente como está o desempenho financeiro do mês.
+Você pode usar esta base para:
 
-## O que o Cobrify permite fazer
+- iniciar uma nova plataforma administrativa;
+- validar rapidamente um MVP interno;
+- estruturar recursos e entidades no Filament;
+- reaproveitar setup local e deploy com Docker;
+- substituir placeholders por nomes definitivos do produto.
 
-- Gerenciar uma carteira de clientes
-- Cadastrar dados de contato e endereço dos clientes
-- Registrar acordos vinculados a clientes
-- Definir metas mensais
-- Acompanhar o avanço da meta do mês
-- Visualizar valores negociados, pagos e pendentes
-- Identificar acordos que precisam de atenção
-- Filtrar informações por mês, ano, cliente, meta e status
-- Consultar detalhes de metas, clientes e acordos
+## O que já vem preparado
 
-## Principais áreas do sistema
+- Aplicação Laravel com painel Filament
+- Estrutura para recursos administrativos
+- Build frontend com Vite
+- Ambiente local com Composer e npm
+- Setup Docker para deploy/produção
+- Documentação inicial de execução e deploy
 
-### Resumo
+## O que deve ser customizado em um novo projeto
 
-A tela de resumo mostra uma visão geral do mês selecionado.
+- Nome da aplicação
+- Domínio e variáveis de ambiente
+- Nomes de containers e diretórios de deploy
+- Entidades, regras de negócio e permissões
+- Textos de interface e documentação
 
-Ela permite acompanhar:
+## Convenção de placeholders
 
-- Total negociado
-- Total pago
-- Total pendente
-- Porcentagem da meta alcançada
-- Acordos que precisam de atenção
+Para facilitar a busca e substituição, este template usa placeholders genéricos como:
 
-Essa tela funciona como o painel principal para entender rapidamente a situação financeira do mês.
+- `Admin Template`
+- `admin-template`
+- `template_admin`
 
-### Metas
-
-A área de metas permite cadastrar e acompanhar metas mensais.
-
-Cada usuário pode ter uma meta por mês e ano. A partir dos acordos vinculados, o sistema calcula o progresso da meta.
-
-### Clientes
-
-A área de clientes permite manter uma carteira organizada com dados como:
-
-- Nome
-- Razão social
-- CNPJ
-- Site
-- E-mail
-- Telefone
-- Contrato
-- Endereço
-
-O sistema também possui apoio ao preenchimento de endereço por CEP.
-
-### Acordos
-
-A área de acordos permite registrar os valores negociados com cada cliente e acompanhar o andamento da negociação e do pagamento.
-
-Cada acordo possui status, vencimento, valor negociado, valor pago e vínculo com uma meta mensal.
-
-## Como o dinheiro é tratado
-
-O Cobrify foi pensado para evitar erros comuns com valores financeiros.
-
-Na interface, o usuário vê e digita valores em reais, como:
-
-```txt
-R$ 10,99
-R$ 250,95
-R$ 1.000,00
-````
-
-Internamente, o sistema armazena esses valores em centavos para manter precisão nos cálculos.
-
-## Para quem o Cobrify foi pensado
-
-O sistema pode ser usado por profissionais que precisam acompanhar clientes e recebimentos, como:
-
-- Advogados
-- Consultores
-- Prestadores de serviço
-- Profissionais autônomos
-- Pequenas operações comerciais
-
-A ideia principal é permitir que cada usuário tenha sua própria carteira de clientes, suas próprias metas e seu próprio acompanhamento financeiro.
-
-## Estado atual
-
-O Cobrify já cobre o fluxo principal do MVP:
-
-1. cadastrar clientes;
-2. cadastrar metas mensais;
-3. cadastrar acordos;
-4. acompanhar valores pagos, pendentes e negociados;
-5. visualizar um resumo do mês;
-6. controlar dados por usuário autenticado.
-
-## Próximos passos
-
-Algumas evoluções possíveis para o projeto:
-
-- Melhorar os gráficos do resumo
-- Criar fechamento automático de metas mensais
-- Atualizar status de acordos vencidos automaticamente
-- Criar relatórios
-- Adicionar notificações de vencimento
-- Melhorar a análise histórica entre meses
+Ao transformar esta base em um produto real, procure por esses valores e substitua pelos nomes definitivos do projeto.

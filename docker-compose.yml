@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    container_name: cobrify_app
+    container_name: template_admin_app
     volumes:
       - app_public:/var/www/public
       - app_storage_public:/var/www/storage/app/public
@@ -12,7 +12,7 @@ services:
       mysql:
         condition: service_healthy
     networks:
-      - cobrify-network
+      - template_admin_network
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "php-fpm", "-t"]
@@ -23,7 +23,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: cobrify_nginx
+    container_name: template_admin_nginx
     ports:
       - "${APP_PORT:-8086}:80"
     volumes:
@@ -34,12 +34,12 @@ services:
       app:
         condition: service_healthy
     networks:
-      - cobrify-network
+      - template_admin_network
     restart: unless-stopped
 
   mysql:
     image: mysql:8.0
-    container_name: cobrify_mysql
+    container_name: template_admin_mysql
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
       MYSQL_USER: ${DB_USERNAME}
@@ -58,7 +58,7 @@ services:
       retries: 10
       start_period: 30s
     networks:
-      - cobrify-network
+      - template_admin_network
     restart: unless-stopped
 
 volumes:
@@ -67,5 +67,5 @@ volumes:
   app_storage_public:
 
 networks:
-  cobrify-network:
+  template_admin_network:
     driver: bridge
