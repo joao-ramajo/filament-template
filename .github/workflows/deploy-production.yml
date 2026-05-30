@@ -1,0 +1,33 @@
+name: Deploy Production
+
+on:
+  release:
+    types:
+      - published
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy release to production server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            cd /var/www/cobrify-admin
+
+            git fetch --tags
+            git checkout ${{ github.event.release.tag_name }}
+            git pull --ff-only origin ${{ github.event.release.tag_name }}
+
+            docker compose -f docker-compose.yml up -d --build --remove-orphans
+
+            docker compose -f docker-compose.yml exec -T app php artisan migrate --force --no-interaction
+            docker compose -f docker-compose.yml exec -T app php artisan config:cache
+            docker compose -f docker-compose.yml exec -T app php artisan route:cache
+            docker compose -f docker-compose.yml exec -T app php artisan view:cache
